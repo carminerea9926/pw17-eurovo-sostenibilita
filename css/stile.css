@@ -1,0 +1,703 @@
+/* =====================================================================
+   FOGLIO DI STILE - "Dentro il guscio"
+   Project Work PW 17 - Tecnologia web per la sostenibilità d'impresa
+   ---------------------------------------------------------------------
+   Organizzazione del file:
+     1. Variabili (palette, tipografia, spaziature)
+     2. Reset e impostazioni di base
+     3. Accessibilità (skip link, focus, movimento ridotto)
+     4. Intestazione e navigazione
+     5. Hero (apertura della pagina)
+     6. Struttura comune delle sezioni
+     7. Componenti: schede KPI, filiera, etichette, tabelle, barre
+     8. Sezioni specifiche (luci e ombre, obiettivi, download)
+     9. Piè di pagina
+    10. Responsive (tablet e smartphone)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABILI
+   Le custom properties permettono di cambiare la palette in un solo
+   punto. I colori richiamano il prodotto: il guscio (crema), il tuorlo
+   (giallo ambra), il campo (verde scuro) e l'inchiostro (marrone scuro
+   al posto del nero puro, più morbido da leggere).
+   --------------------------------------------------------------------- */
+:root {
+  --guscio: #f7f1e6;          /* sfondo principale */
+  --guscio-scuro: #ece2cf;    /* sfondi alternati e bordi */
+  --tuorlo: #e09b12;          /* colore di accento */
+  --tuorlo-chiaro: #f6d58a;
+  --campo: #2e4a3b;           /* titoli e sezioni scure */
+  --campo-chiaro: #5c7d6a;
+  --inchiostro: #2b2520;      /* testo */
+  --grigio: #6b6259;          /* testo secondario */
+  --allerta: #a8471f;         /* evidenzia i punti critici */
+  --bianco: #fffdf9;
+
+  /* Due famiglie: una serif per i titoli (tono editoriale, da "report"),
+     una sans-serif per il testo, più leggibile a schermo. */
+  --font-titoli: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-testo: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+  --larghezza-max: 1120px;    /* larghezza massima del contenuto */
+  --raggio: 14px;             /* arrotondamento comune dei riquadri */
+  --ombra: 0 6px 20px rgba(43, 37, 32, 0.08);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. RESET E BASE
+   box-sizing: border-box fa sì che padding e bordi siano inclusi nella
+   larghezza dichiarata: semplifica molto il calcolo delle griglie.
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;           /* scorrimento morbido verso le ancore */
+  scroll-padding-top: 80px;          /* evita che il menu fisso copra i titoli */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-testo);
+  font-size: 1.0625rem;              /* 17px: un po' sopra il default per leggibilità */
+  line-height: 1.65;
+  color: var(--inchiostro);
+  background-color: var(--guscio);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titoli);
+  color: var(--campo);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }   /* clamp: dimensione fluida tra un minimo e un massimo */
+h3 { font-size: 1.3rem; }
+
+a { color: var(--campo); }
+
+/* Contenitore centrato riutilizzato in tutte le sezioni */
+.contenitore {
+  width: min(100% - 2.5rem, var(--larghezza-max));
+  margin-inline: auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. ACCESSIBILITÀ
+   --------------------------------------------------------------------- */
+
+/* Link "Vai al contenuto": nascosto finché non riceve il focus da
+   tastiera, poi compare in alto a sinistra. */
+.salta-contenuto {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--campo);
+  color: var(--bianco);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  z-index: 100;
+}
+.salta-contenuto:focus { top: 1rem; }
+
+/* Contorno di focus ben visibile per chi naviga con la tastiera */
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--tuorlo);
+  outline-offset: 3px;
+}
+
+/* Testo leggibile solo dagli screen reader */
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Rispetta chi ha disattivato le animazioni nel sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+
+/* ---------------------------------------------------------------------
+   4. INTESTAZIONE E NAVIGAZIONE
+   position: sticky mantiene il menu visibile durante lo scorrimento
+   senza toglierlo dal flusso del documento (a differenza di fixed).
+   --------------------------------------------------------------------- */
+.intestazione {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 241, 230, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--guscio-scuro);
+}
+
+.intestazione .contenitore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--campo);
+  text-decoration: none;
+}
+
+/* Il piccolo uovo del logo è disegnato solo con il CSS:
+   border-radius con valori diversi in orizzontale e verticale
+   (sintassi "a / b") produce la forma ovale più stretta in alto. */
+.logo-uovo {
+  width: 18px;
+  height: 24px;
+  background: var(--tuorlo);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu a:hover { border-bottom-color: var(--tuorlo); }
+
+
+/* ---------------------------------------------------------------------
+   5. HERO
+   Griglia a due colonne: testo a sinistra, "uovo" illustrativo a destra.
+   --------------------------------------------------------------------- */
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.hero .contenitore {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.sopratitolo {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--allerta);
+  margin-bottom: 0.8rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--tuorlo);
+}
+
+.hero-testo {
+  font-size: 1.2rem;
+  color: var(--grigio);
+  max-width: 34em;
+}
+
+.pulsante {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--campo);
+  color: var(--bianco);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;            /* valore alto = estremità a pillola */
+  transition: background-color 0.2s, transform 0.2s;
+}
+.pulsante:hover {
+  background: var(--inchiostro);
+  transform: translateY(-2px);
+}
+
+/* Uovo grande: un div con la stessa tecnica del logo. Il tuorlo è un
+   pseudo-elemento ::after, centrato con inset + margin auto. */
+.uovo-grande {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  background: var(--bianco);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: var(--ombra), inset -18px -22px 0 var(--guscio-scuro);
+  display: grid;
+  place-items: center;
+}
+
+.uovo-grande::after {
+  content: "";
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--tuorlo-chiaro), var(--tuorlo) 70%);
+  top: 52%;
+  left: 27%;
+}
+
+/* Il numero sopra all'uovo deve stare sopra al tuorlo: z-index 1 */
+.uovo-grande p {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 42%;
+  text-align: center;
+  font-family: var(--font-titoli);
+  color: var(--campo);
+  line-height: 1.1;
+}
+.uovo-grande strong { display: block; font-size: 3rem; }
+
+
+/* ---------------------------------------------------------------------
+   6. SEZIONI
+   Ogni sezione ha padding verticale generoso; la classe .sezione-alterna
+   cambia lo sfondo per separare visivamente i blocchi senza linee.
+   --------------------------------------------------------------------- */
+.sezione {
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.sezione-alterna { background: var(--bianco); }
+
+.sezione-scura {
+  background: var(--campo);
+  color: var(--guscio);
+}
+.sezione-scura h2,
+.sezione-scura h3 { color: var(--guscio); }
+
+/* Numero della tappa accanto al titolo (es. "01") */
+.numero-tappa {
+  display: block;
+  font-family: var(--font-titoli);
+  font-size: 1rem;
+  color: var(--tuorlo);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.introduzione {
+  max-width: 46em;
+  font-size: 1.12rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Due colonne affiancate di testo/contenuti */
+.due-colonne {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+/* Nota di commento personale ("La mia lettura") */
+.commento {
+  margin-top: 2rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 4px solid var(--tuorlo);
+  background: rgba(224, 155, 18, 0.08);
+  border-radius: 0 var(--raggio) var(--raggio) 0;
+}
+.commento strong { color: var(--allerta); }
+
+.fonte {
+  font-size: 0.85rem;
+  color: var(--grigio);
+  margin-top: 0.6rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. COMPONENTI
+   --------------------------------------------------------------------- */
+
+/* 7a. Schede KPI: griglia automatica. auto-fit + minmax crea tante
+   colonne quante ne entrano, ciascuna larga almeno 200px, senza
+   bisogno di media query. */
+.griglia-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kpi {
+  background: var(--bianco);
+  border: 1px solid var(--guscio-scuro);
+  border-radius: var(--raggio);
+  padding: 1.4rem;
+  box-shadow: var(--ombra);
+}
+.sezione-alterna .kpi { background: var(--guscio); }
+
+.kpi-valore {
+  display: block;
+  font-family: var(--font-titoli);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--campo);
+  line-height: 1.1;
+}
+.kpi-etichetta {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
+
+/* 7b. Filiera: lista ordinata resa come percorso orizzontale.
+   counter-reset / counter-increment generano la numerazione via CSS,
+   così l'ordine resta corretto anche aggiungendo o togliendo tappe. */
+.filiera {
+  counter-reset: tappa;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filiera li {
+  counter-increment: tappa;
+  position: relative;
+  background: rgba(255, 253, 249, 0.07);
+  border: 1px solid rgba(247, 241, 230, 0.25);
+  border-radius: var(--raggio);
+  padding: 3.2rem 1rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* Il numero della tappa dentro un piccolo uovo color tuorlo */
+.filiera li::before {
+  content: counter(tappa);
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  width: 28px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--tuorlo);
+  color: var(--inchiostro);
+  font-weight: 700;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.filiera strong {
+  display: block;
+  color: var(--tuorlo-chiaro);
+  margin-bottom: 0.3rem;
+}
+
+/* L'ultima tappa chiude il cerchio: evidenziata con bordo tratteggiato */
+.filiera li:last-child { border-style: dashed; border-color: var(--tuorlo); }
+
+/* 7c. Etichette (temi materiali) */
+.etichette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.etichette li {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--guscio-scuro);
+  font-size: 0.9rem;
+}
+
+/* 7d. Tabelle dati. border-collapse unisce i bordi adiacenti; le righe
+   alterne (nth-child) aiutano l'occhio a seguire la riga. */
+.tabella-scorrevole { overflow-x: auto; }  /* su schermi stretti la tabella scorre invece di rompere il layout */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  overflow: hidden;
+  font-size: 0.97rem;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--campo);
+  padding-bottom: 0.6rem;
+}
+th, td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--guscio-scuro);
+}
+thead th {
+  background: var(--campo);
+  color: var(--guscio);
+  font-weight: 600;
+}
+tbody tr:nth-child(even) { background: rgba(236, 226, 207, 0.35); }
+td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Variazione rispetto all'anno precedente: freccia e colore.
+   Il significato non è affidato solo al colore: c'è anche il segno +/-. */
+.migliora { color: var(--campo-chiaro); font-weight: 700; }
+.peggiora { color: var(--allerta); font-weight: 700; }
+
+/* 7e. Barre orizzontali in puro CSS.
+   La larghezza di ogni segmento è passata dall'HTML tramite la
+   variabile --valore (es. style="--valore: 80%"): così i dati restano
+   nel documento e il CSS si occupa solo della presentazione. */
+.barra {
+  display: flex;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--guscio-scuro);
+  margin: 0.6rem 0 0.4rem;
+}
+.barra span {
+  width: var(--valore);
+  display: flex;
+  align-items: center;
+  padding-left: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bianco);
+  white-space: nowrap;
+}
+.seg-1 { background: var(--campo); }
+.seg-2 { background: var(--campo-chiaro); }
+.seg-3 { background: var(--tuorlo); color: var(--inchiostro) !important; }
+.seg-4 { background: var(--allerta); }
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.legenda li::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 0.4rem;
+  vertical-align: -1px;
+  background: var(--colore);
+}
+
+.blocco-grafico { margin-bottom: 2rem; }
+.blocco-grafico h3 { margin-bottom: 0.2rem; }
+
+/* 7f. Approfondimenti apribili con <details>/<summary>: interattività
+   senza JavaScript, supportata nativamente dai browser. */
+details {
+  background: var(--bianco);
+  border: 1px solid var(--guscio-scuro);
+  border-radius: var(--raggio);
+  margin-bottom: 0.8rem;
+}
+summary {
+  cursor: pointer;
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  color: var(--campo);
+  list-style: none;                 /* toglie il triangolino predefinito */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none; }  /* stesso effetto su Safari */
+summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--tuorlo);
+  transition: transform 0.2s;
+}
+details[open] summary::after { transform: rotate(45deg); }  /* il "+" diventa una "x" */
+.details-corpo { padding: 0 1.2rem 1.2rem; }
+
+
+/* ---------------------------------------------------------------------
+   8. SEZIONI SPECIFICHE
+   --------------------------------------------------------------------- */
+
+/* 8a. Luci e ombre: due liste a confronto con simbolo iniziale */
+.bilancia ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bilancia li {
+  padding: 0.8rem 0 0.8rem 2.2rem;
+  position: relative;
+  border-bottom: 1px solid var(--guscio-scuro);
+}
+.bilancia li::before {
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.luci li::before  { content: "+"; background: var(--campo); color: var(--bianco); }
+.ombre li::before { content: "!"; background: var(--allerta); color: var(--bianco); }
+
+/* 8b. Obiettivi: lista con casella "to do" disegnata via CSS */
+.obiettivi {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.obiettivi li {
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  padding: 1.1rem 1.1rem 1.1rem 3.2rem;
+  position: relative;
+  box-shadow: var(--ombra);
+}
+.obiettivi li::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--tuorlo);
+  border-radius: 4px;
+}
+.obiettivi .scadenza {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--allerta);
+}
+
+/* 8c. Download dei documenti */
+.documenti {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.documento {
+  background: var(--bianco);
+  color: var(--inchiostro);
+  border-radius: var(--raggio);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+}
+.documento h3 { color: var(--campo); }
+.documento p { flex-grow: 1; }      /* spinge i pulsanti in basso: card di pari altezza allineate */
+.documento .pulsante { margin-top: 0.5rem; text-align: center; }
+.link-secondario {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. PIÈ DI PAGINA
+   --------------------------------------------------------------------- */
+.piede {
+  background: var(--inchiostro);
+  color: var(--guscio-scuro);
+  padding: 2.5rem 0;
+  font-size: 0.92rem;
+}
+.piede a { color: var(--tuorlo-chiaro); }
+.piede .contenitore {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+.piede p { margin: 0 0 0.5rem; }
+
+
+/* ---------------------------------------------------------------------
+   10. RESPONSIVE
+   Approccio "desktop first" con due punti di rottura:
+   - fino a 900px (tablet): le colonne doppie diventano singole;
+   - fino a 600px (smartphone): menu più compatto e uovo più piccolo.
+   Le griglie con auto-fit si adattano già da sole.
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero .contenitore,
+  .due-colonne,
+  .piede .contenitore {
+    grid-template-columns: 1fr;
+  }
+  .uovo-grande { width: 220px; }
+  .intestazione .contenitore {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.6rem 0;
+  }
+  html { scroll-padding-top: 130px; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .menu { gap: 0.2rem 0.8rem; }
+  .menu a { font-size: 0.85rem; }
+  .kpi-valore { font-size: 1.8rem; }
+  .barra span { font-size: 0.75rem; padding-left: 0.3rem; }
+}

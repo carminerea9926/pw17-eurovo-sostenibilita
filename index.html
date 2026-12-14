@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PROJECT WORK - PW 17 - Tema 3
+  "Tecnologia web per la sostenibilità d'impresa"
+  Corso di laurea L-31 Informatica per le Aziende Digitali
+
+  Pagina: "Dentro il guscio" - lettura del Bilancio di Sostenibilità
+  2024 di Gruppo Eurovo (settore primario: filiera delle uova).
+
+  Scelte tecniche generali:
+  - solo HTML5 e CSS3, nessun JavaScript: la pagina funziona anche
+    con script disabilitati ed è più semplice da mantenere;
+  - nessuna immagine esterna: le illustrazioni (uova, barre,
+    numerazioni) sono disegnate con il CSS, quindi la pagina è
+    leggera e non dipende da file grafici con diritti d'autore;
+  - struttura semantica (header, nav, main, section, footer) per
+    accessibilità e indicizzazione nei motori di ricerca;
+  - i dati provengono dal Bilancio di Sostenibilità 2024 di Gruppo
+    Eurovo (4ª edizione, GRI Standards). Le percentuali "calcolate"
+    sono indicate come tali nel testo.
+  =====================================================================
+-->
+<html lang="it">
+<head>
+  <!-- Codifica dei caratteri: UTF-8 permette accenti e simboli (€, ², ...) -->
+  <meta charset="UTF-8">
+
+  <!-- Viewport: indispensabile per il responsive. Senza questa riga gli
+       smartphone mostrerebbero la pagina "rimpicciolita" come su desktop. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Descrizione usata dai motori di ricerca nell'anteprima dei risultati -->
+  <meta name="description" content="Analisi del Bilancio di Sostenibilità 2024 di Gruppo Eurovo: filiera, benessere animale, ambiente, persone e valore economico.">
+
+  <title>Dentro il guscio | Il Bilancio di Sostenibilità 2024 di Eurovo</title>
+
+  <!-- Favicon disegnata come SVG direttamente nell'attributo href
+       (data URI): un piccolo uovo color tuorlo, senza file aggiuntivi. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cellipse cx='12' cy='17' rx='11' ry='14' fill='%23e09b12'/%3E%3C/svg%3E">
+
+  <!-- Font da Google Fonts. preconnect apre in anticipo la connessione
+       al server dei font e riduce il tempo di caricamento.
+       display=swap: il testo è subito visibile con il font di riserva. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Foglio di stile esterno: separare struttura (HTML) e presentazione
+       (CSS) rende il codice più ordinato e il CSS riutilizzabile. -->
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+
+<body>
+
+  <!-- Link per saltare il menu: chi usa tastiera o screen reader arriva
+       direttamente al contenuto principale (requisito WCAG 2.4.1). -->
+  <a class="salta-contenuto" href="#contenuto">Vai al contenuto</a>
+
+  <!-- ================= INTESTAZIONE E MENU ================= -->
+  <header class="intestazione">
+    <div class="contenitore">
+      <a class="logo" href="#inizio" aria-label="Dentro il guscio, torna all'inizio">
+        <span class="logo-uovo" aria-hidden="true"></span>
+        Dentro il guscio
+      </a>
+
+      <!-- aria-label distingue questo menu da eventuali altre nav -->
+      <nav aria-label="Sezioni della pagina">
+        <ul class="menu">
+          <li><a href="#gruppo">Il Gruppo</a></li>
+          <li><a href="#filiera">Filiera</a></li>
+          <li><a href="#metodo">Il report</a></li>
+          <li><a href="#animali">Animali</a></li>
+          <li><a href="#ambiente">Ambiente</a></li>
+          <li><a href="#persone">Persone</a></li>
+          <li><a href="#valore">Valore</a></li>
+          <li><a href="#bilancio">Luci e ombre</a></li>
+          <li><a href="#documenti">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- main contiene il contenuto unico della pagina; l'id è il
+       bersaglio del link "Vai al contenuto". -->
+  <main id="contenuto">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inizio" aria-labelledby="titolo-principale">
+      <div class="contenitore">
+        <div>
+          <span class="sopratitolo">Bilancio di Sostenibilità 2024 &middot; Gruppo Eurovo</span>
+          <h1 id="titolo-principale">Cosa c'è <em>dentro il guscio</em> di un uovo sostenibile?</h1>
+          <p class="hero-testo">
+            Un uovo sembra un prodotto semplice, ma dietro c'è una filiera che va dal
+            mangime alla logistica e ritorna alla terra. In questa pagina leggo il report
+            di sostenibilità di uno dei principali gruppi europei del settore, con i numeri
+            che contano e anche con i punti ancora aperti.
+          </p>
+          <a class="pulsante" href="#documenti">Scarica il report</a>
+        </div>
+
+        <!-- Illustrazione decorativa in CSS. Il testo al suo interno è
+             comunque leggibile, quindi non serve aria-hidden. -->
+        <div class="uovo-grande">
+          <p><strong>1948</strong>l'anno in cui<br>tutto inizia</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 01 - IL GRUPPO ================= -->
+    <!-- aria-labelledby collega la sezione al suo titolo: gli screen
+         reader annunciano la sezione con il nome corretto. -->
+    <section class="sezione sezione-alterna" id="gruppo" aria-labelledby="titolo-gruppo">
+      <div class="contenitore">
+        <span class="numero-tappa">01</span>
+        <h2 id="titolo-gruppo">Una storia di famiglia diventata europea</h2>
+
+        <div class="due-colonne">
+          <div>
+            <p>
+              Eurovo nasce nel <strong>1948</strong> nel Padovano, dall'attività di Rainieri
+              Lionello e Anita Fiorin. Nel 1967 arriva la prima sgusciatrice automatica, il
+              passaggio che apre la strada agli <em>ovoprodotti</em> (uova liquide e
+              trasformate per industria e ristorazione).
+            </p>
+            <p>
+              Oggi il Gruppo, ancora interamente della famiglia Lionello, ha sede in
+              Emilia-Romagna e opera in <strong>Italia, Spagna, Francia, Romania, Polonia,
+              Belgio e Regno Unito</strong>. Dal 2022 la capogruppo Eurovo S.r.l. è una
+              <strong>Società Benefit</strong>: oltre al profitto, lo statuto le impone
+              finalità di beneficio comune, rendicontate ogni anno in una Relazione d'Impatto.
+            </p>
+          </div>
+          <div>
+            <p>I marchi principali con cui il Gruppo arriva al consumatore e ai professionisti:</p>
+            <ul class="etichette" aria-label="Marchi del Gruppo">
+              <li>Le Naturelle</li>
+              <li>Maia</li>
+              <li>Novissime</li>
+              <li>Pro Up</li>
+              <li>Liot</li>
+              <li>Eurovo Service</li>
+              <li>Maia Professional</li>
+              <li>Novissime Professional</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- I KPI sono una lista: per uno screen reader è un elenco di
+             dati omogenei, ed è questo il significato corretto. -->
+        <h3 style="margin-top:2.5rem">Il Gruppo in quattro numeri (2024)</h3>
+        <ul class="griglia-kpi">
+          <li class="kpi">
+            <span class="kpi-valore">1.224 M€</span>
+            <span class="kpi-etichetta">fatturato consolidato</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">1.327</span>
+            <span class="kpi-etichetta">dipendenti, di cui il 38% donne</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">5.000+</span>
+            <span class="kpi-etichetta">clienti in oltre 40 Paesi</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">18</span>
+            <span class="kpi-etichetta">impianti fotovoltaici sui tetti</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ================= 02 - LA FILIERA ================= -->
+    <!-- La filiera è una sequenza, quindi uso una lista ORDINATA (ol):
+         l'ordine delle tappe è parte dell'informazione. -->
+    <section class="sezione sezione-scura" id="filiera" aria-labelledby="titolo-filiera">
+      <div class="contenitore">
+        <span class="numero-tappa">02</span>
+        <h2 id="titolo-filiera">Il percorso dell'uovo, dal mangime alla terra</h2>
+        <p class="introduzione">
+          Eurovo controlla quasi tutta la filiera. Per un report di sostenibilità è un punto
+          importante: chi gestisce ogni passaggio può misurarne gli impatti, ma ne ha anche la
+          responsabilità. Alcuni allevamenti appartengono a Società Agricole dei soci e non alla
+          capogruppo; il report li include comunque nel perimetro ambientale e sociale.
+        </p>
+
+        <ol class="filiera">
+          <li><strong>Mangimifici</strong>in Italia, Spagna e Polonia: qui nasce gran parte dell'impronta di carbonio</li>
+          <li><strong>Incubatoi</strong>dove nascono le future galline ovaiole</li>
+          <li><strong>Allevamenti</strong>a terra, all'aperto e biologici, senza antibiotici dal primo giorno</li>
+          <li><strong>Selezione e confezionamento</strong>controllo, calibratura e imballaggio delle uova in guscio</li>
+          <li><strong>Ovoprodotti</strong>uova sgusciate, liquide e trasformate per industria e ristorazione</li>
+          <li><strong>Logistica</strong>flotta propria verso la grande distribuzione e i clienti esteri</li>
+          <li><strong>Ritorno alla terra</strong>pollina a biogas e fertilizzanti, gusci trasformati in concime</li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ================= 03 - COME È FATTO IL REPORT ================= -->
+    <section class="sezione" id="metodo" aria-labelledby="titolo-metodo">
+      <div class="contenitore">
+        <span class="numero-tappa">03</span>
+        <h2 id="titolo-metodo">Come è costruito il report</h2>
+        <p class="introduzione">
+          Prima di leggere i numeri conviene capire come sono stati raccolti. Le regole di
+          rendicontazione dicono quanto i dati sono confrontabili con quelli di altre aziende.
+        </p>
+
+        <!-- Uso <details> per non appesantire la pagina: i dettagli
+             metodologici sono disponibili ma chiusi di default. -->
+        <details open>
+          <summary>Standard, periodo e perimetro</summary>
+          <div class="details-corpo">
+            <p>
+              È la <strong>quarta edizione</strong> e copre l'anno solare
+              <strong>1 gennaio – 31 dicembre 2024</strong>. È redatto secondo i
+              <strong>GRI Standards</strong> nell'opzione <em>"in accordance"</em> e, dal 2023,
+              applica anche il <strong>GRI 13</strong>, lo standard settoriale per agricoltura,
+              acquacoltura e pesca. Per un'azienda del settore primario è il riferimento più
+              pertinente. I dati economici coincidono con il bilancio consolidato; quelli
+              ambientali e sociali includono anche quattro Società Agricole collegate.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Analisi di materialità: quali temi contano</summary>
+          <div class="details-corpo">
+            <p>
+              I temi "materiali" sono quelli su cui l'azienda ha gli impatti più rilevanti.
+              Eurovo li ha individuati nel 2023 coinvolgendo circa <strong>450 stakeholder</strong>
+              (dipendenti, clienti, fornitori, associazioni di categoria, banche) e valutando
+              gli impatti per entità, estensione e probabilità. L'elenco è stato approvato dal CdA:
+            </p>
+            <ul class="etichette">
+              <li>Qualità, sicurezza e innovazione alimentare</li>
+              <li>Benessere animale</li>
+              <li>Etica e integrità</li>
+              <li>Soddisfazione dei clienti</li>
+              <li>Salute e sicurezza</li>
+              <li>Rifiuti e scarti di produzione</li>
+              <li>Educazione alimentare</li>
+              <li>Biodiversità</li>
+              <li>Gestione dell'acqua</li>
+              <li>Approvvigionamento responsabile</li>
+              <li>Energia, emissioni e clima</li>
+              <li>Performance economica</li>
+              <li>Formazione e benessere dei lavoratori</li>
+              <li>Supporto alla comunità locale</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Verso la CSRD</summary>
+          <div class="details-corpo">
+            <p>
+              Il report è volontario e <strong>non è sottoposto a revisione esterna</strong>
+              (assurance). Il Gruppo prevede di rendicontare secondo la direttiva europea
+              <strong>CSRD</strong> e gli standard <strong>ESRS</strong> a partire
+              dall'esercizio 2027, e sta già costruendo i sistemi per raccogliere i dati
+              ancora incompleti.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+
+    <!-- ================= 04 - BENESSERE ANIMALE E QUALITÀ ================= -->
+    <section class="sezione sezione-alterna" id="animali" aria-labelledby="titolo-animali">
+      <div class="contenitore">
+        <span class="numero-tappa">04</span>
+        <h2 id="titolo-animali">Benessere animale e qualità</h2>
+        <p class="introduzione">
+          In una filiera zootecnica il benessere degli animali è il tema che i consumatori
+          percepiscono di più. Il report lo collega direttamente alla sicurezza del prodotto.
+        </p>
+
+        <div class="due-colonne">
+          <div>
+            <h3>Gli impegni sugli allevamenti</h3>
+            <ul>
+              <li><strong>Antibiotici zero</strong> dal primo giorno di vita delle galline, dal 2017.</li>
+              <li>Tutti gli allevamenti italiani di proprietà già prima del 2021 usano sistemi
+                  <strong>alternativi alla gabbia</strong> (a terra, all'aperto o biologico).</li>
+              <li>Gli allevamenti in gabbia acquisiti dopo il 2021 in Italia, e quelli in
+                  Francia, Spagna e Romania, saranno convertiti al <strong>cage-free entro il 2030</strong>.</li>
+              <li>Adesione all'iniziativa dei cittadini europei <em>"End the Cage Age"</em>.</li>
+              <li>Introduzione graduale del <strong>sessaggio in ovo</strong>, che evita la
+                  soppressione dei pulcini maschi.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>I controlli sul prodotto</h3>
+            <ul class="griglia-kpi">
+              <li class="kpi">
+                <span class="kpi-valore">10 mln+</span>
+                <span class="kpi-etichetta">analisi di qualità all'anno sui prodotti finiti</span>
+              </li>
+              <li class="kpi">
+                <span class="kpi-valore">80</span>
+                <span class="kpi-etichetta">molecole antibiotiche cercate con metodo accreditato</span>
+              </li>
+            </ul>
+            <p class="fonte">
+              Il laboratorio di Occhiobello è accreditato ISO/IEC 17025; gli stabilimenti hanno
+              certificazioni come IFS, BRCGS, FSSC 22000 e GMP+.
+            </p>
+          </div>
+        </div>
+
+        <div class="commento">
+          <p>
+            <strong>La mia lettura.</strong> Gli impegni sono chiari e hanno una scadenza.
+            Il report però non fornisce, nelle parti che ho analizzato, il numero di galline per
+            sistema di allevamento, né la quota già cage-free sul totale del Gruppo. Senza
+            questo dato è difficile misurare quanta strada manca al 2030.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 05 - AMBIENTE ================= -->
+    <section class="sezione" id="ambiente" aria-labelledby="titolo-ambiente">
+      <div class="contenitore">
+        <span class="numero-tappa">05</span>
+        <h2 id="titolo-ambiente">Ambiente: energia, emissioni, acqua e scarti</h2>
+        <p class="introduzione">
+          La sezione ambientale è la più ricca di numeri. Ho scelto quelli che raccontano
+          meglio l'impatto di una filiera dell'uovo, confrontandoli con il 2023 dove possibile.
+        </p>
+
+        <!-- Tabella: thead/tbody, caption e scope="col" rendono la tabella
+             comprensibile anche agli screen reader. La classe "numero"
+             allinea le cifre a destra per confrontarle a colpo d'occhio. -->
+        <div class="tabella-scorrevole">
+          <table>
+            <caption>Emissioni di gas serra del Gruppo (tonnellate di CO₂ equivalente)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ambito</th>
+                <th scope="col" class="numero">2023</th>
+                <th scope="col" class="numero">2024</th>
+                <th scope="col" class="numero">Variazione</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Scope 1 – emissioni dirette (combustibili, flotta)</td>
+                <td class="numero">27.230</td>
+                <td class="numero">26.623</td>
+                <td class="numero migliora">−2,2%</td>
+              </tr>
+              <tr>
+                <td>Scope 2 – energia elettrica acquistata (location-based)</td>
+                <td class="numero">11.054</td>
+                <td class="numero">12.437</td>
+                <td class="numero peggiora">+12,5%</td>
+              </tr>
+              <tr>
+                <td>Scope 3 – categoria 1, beni acquistati (solo Eurovo S.r.l., primo anno)</td>
+                <td class="numero">–</td>
+                <td class="numero">≈ 1.008.083</td>
+                <td class="numero">n.d.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fonte">Variazioni calcolate sui valori del report.</p>
+
+        <div class="commento">
+          <p>
+            <strong>Il dato che cambia la prospettiva.</strong> Lo Scope 3 della sola capogruppo
+            vale oltre <strong>25 volte</strong> Scope 1 e 2 dell'intero Gruppo insieme
+            (39.060 t). Quasi tutto arriva dalla categoria "beni acquistati", cioè soprattutto
+            dai mangimi. La leva principale per ridurre l'impronta climatica non sono quindi
+            gli stabilimenti, ma ciò che mangiano le galline.
+          </p>
+        </div>
+
+        <!-- Grafici a barre in CSS: la larghezza è nella variabile --valore.
+             La frase in .solo-lettori descrive il grafico a chi non lo vede. -->
+        <div class="due-colonne" style="margin-top:3rem">
+          <div class="blocco-grafico">
+            <h3>Da dove arriva l'energia elettrica</h3>
+            <p class="solo-lettori">Su 53,9 GWh consumati, il 95,6% proviene dalla rete e il 4,4% da altre fonti, tra cui il fotovoltaico.</p>
+            <div class="barra" aria-hidden="true">
+              <span class="seg-1" style="--valore:95.6%">Rete 95,6%</span>
+              <span class="seg-3" style="--valore:4.4%"></span>
+            </div>
+            <ul class="legenda" aria-hidden="true">
+              <li style="--colore:var(--campo)">dalla rete</li>
+              <li style="--colore:var(--tuorlo)">autoprodotta e altre fonti</li>
+            </ul>
+            <p class="fonte">
+              Consumo elettrico 2024: 53,9 GWh. I 18 impianti fotovoltaici (12,8 MW) hanno
+              prodotto 7.251 MWh, autoconsumati al 68%, evitando 2.456 t di CO₂.
+            </p>
+          </div>
+
+          <div class="blocco-grafico">
+            <h3>Dove finisce la pollina</h3>
+            <p class="solo-lettori">L'80% della pollina va a impianti di biogas, il 16% è usato in agricoltura come fertilizzante e il 4% è trasformato in pellet.</p>
+            <div class="barra" aria-hidden="true">
+              <span class="seg-1" style="--valore:80%">Biogas 80%</span>
+              <span class="seg-2" style="--valore:16%">16%</span>
+              <span class="seg-3" style="--valore:4%"></span>
+            </div>
+            <ul class="legenda" aria-hidden="true">
+              <li style="--colore:var(--campo)">biogas</li>
+              <li style="--colore:var(--campo-chiaro)">uso agronomico</li>
+              <li style="--colore:var(--tuorlo)">pellet fertilizzante (Mordano)</li>
+            </ul>
+            <p class="fonte">La pollina è il letame delle galline: da scarto diventa energia e concime.</p>
+          </div>
+        </div>
+
+        <h3>Altri indicatori ambientali</h3>
+        <ul class="griglia-kpi">
+          <li class="kpi">
+            <span class="kpi-valore">1.404 ML</span>
+            <span class="kpi-etichetta">acqua prelevata (+4,1% sul 2023), il 30,6% in aree a stress idrico</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">47.413 t</span>
+            <span class="kpi-etichetta">rifiuti prodotti, solo lo 0,13% pericolosi</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">~80%</span>
+            <span class="kpi-etichetta">degli imballaggi di marca a base carta; plastica −8%</span>
+          </li>
+          <li class="kpi">
+            <span class="kpi-valore">1.000+</span>
+            <span class="kpi-etichetta">famiglie di api negli allevamenti, per la biodiversità</span>
+          </li>
+        </ul>
+        <p class="fonte">
+          Nel 2024 sono stati piantati anche 3.625 pioppi. In Romania un progetto di agricoltura
+          rigenerativa ha rimosso 7.695 t di CO₂ ed evitato altre 883 t riducendo i fertilizzanti
+          di sintesi. ML = megalitri, cioè milioni di litri.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ================= 06 - PERSONE ================= -->
+    <section class="sezione sezione-alterna" id="persone" aria-labelledby="titolo-persone">
+      <div class="contenitore">
+        <span class="numero-tappa">06</span>
+        <h2 id="titolo-persone">Le persone</h2>
+
+        <div class="due-colonne">
+          <div class="blocco-grafico">
+            <h3>Composizione dei dipendenti</h3>
+            <p class="solo-lettori">818 uomini (62%) e 509 donne (38%).</p>
+            <div class="barra" aria-hidden="true">
+              <span class="seg-1" style="--valore:62%">Uomini 818</span>
+              <span class="seg-3" style="--valore:38%">Donne 509</span>
+            </div>
+            <p class="fonte">Il 14% ha meno di 30 anni. A questi si aggiungono 621 collaboratori esterni.</p>
+          </div>
+
+          <div class="tabella-scorrevole">
+            <table>
+              <caption>Salute, sicurezza e lavoro</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Indicatore</th>
+                  <th scope="col" class="numero">2023</th>
+                  <th scope="col" class="numero">2024</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Infortuni registrabili (dipendenti)</td><td class="numero">83</td><td class="numero">79</td></tr>
+                <tr><td>Infortuni gravi</td><td class="numero">2</td><td class="numero">0</td></tr>
+                <tr><td>Rapporto retribuzione massima / mediana (Italia)</td><td class="numero">5,21</td><td class="numero">4,84</td></tr>
+                <tr><td>Ore di formazione totali</td><td class="numero">–</td><td class="numero">18.377</td></tr>
+                <tr><td>Dipendenti coperti da contratto collettivo</td><td class="numero">–</td><td class="numero">89%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="commento">
+          <p>
+            <strong>La mia lettura.</strong> I miglioramenti ci sono (nessun infortunio grave,
+            divario retributivo in calo), ma gli infortuni restano numerosi: il report indica un tasso di
+            infortuni registrabili di 42,02 per i dipendenti e di 64,68 per i lavoratori
+            esterni, quindi chi lavora per conto di terzi è più esposto. Il
+            Gruppo stesso prevede di internalizzare la funzione salute e sicurezza e il ruolo
+            di RSPP. Anche il turnover è elevato: 359 assunzioni (27%) e 264 uscite (20%).
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 07 - VALORE ECONOMICO ================= -->
+    <section class="sezione" id="valore" aria-labelledby="titolo-valore">
+      <div class="contenitore">
+        <span class="numero-tappa">07</span>
+        <h2 id="titolo-valore">A chi va il valore generato</h2>
+        <p class="introduzione">
+          Il prospetto del valore economico mostra come la ricchezza prodotta, <strong>1.230
+          milioni di euro</strong> nel 2024 (−3%), si distribuisce tra gli stakeholder. Il 92%
+          viene distribuito, il resto (circa l'8%) rimane all'azienda per gli investimenti.
+        </p>
+
+        <div class="blocco-grafico">
+          <p class="solo-lettori">Fornitori 85%, personale 5,3%, finanziatori 1,1%, pubblica amministrazione 1,1%, comunità 0,03%, trattenuto dall'azienda circa 8%.</p>
+          <div class="barra" aria-hidden="true" style="height:44px">
+            <span class="seg-1" style="--valore:84.6%">Fornitori 85%</span>
+            <span class="seg-2" style="--valore:5.3%"></span>
+            <span class="seg-4" style="--valore:2.2%"></span>
+            <span class="seg-3" style="--valore:7.9%"></span>
+          </div>
+          <ul class="legenda" aria-hidden="true">
+            <li style="--colore:var(--campo)">fornitori 1.041 M€</li>
+            <li style="--colore:var(--campo-chiaro)">personale 65,5 M€</li>
+            <li style="--colore:var(--allerta)">finanziatori e PA 26,9 M€</li>
+            <li style="--colore:var(--tuorlo)">trattenuto ≈ 95 M€</li>
+          </ul>
+          <p class="fonte">
+            Alla comunità vanno 334.832 € (0,03%), una quota troppo piccola per essere
+            visibile nel grafico. Nel 2024 non sono stati distribuiti dividendi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 08 - LUCI E OMBRE ================= -->
+    <!-- Sezione di valutazione critica: un report di sostenibilità è
+         redatto dall'azienda stessa, quindi va letto anche con spirito
+         critico, distinguendo risultati e lacune. -->
+    <section class="sezione sezione-alterna" id="bilancio" aria-labelledby="titolo-bilancio">
+      <div class="contenitore">
+        <span class="numero-tappa">08</span>
+        <h2 id="titolo-bilancio">Luci e ombre del report</h2>
+        <p class="introduzione">
+          Un bilancio di sostenibilità lo scrive l'azienda stessa. Per questo ho provato a
+          separare i risultati concreti dai punti che il documento lascia aperti o ammette
+          come lacune.
+        </p>
+
+        <div class="due-colonne bilancia">
+          <div class="luci">
+            <h3>Punti di forza</h3>
+            <ul>
+              <li>Uso del GRI 13, lo standard specifico per il settore agricolo.</li>
+              <li>Economia circolare concreta: pollina e gusci tornano alla terra.</li>
+              <li>Antibiotici zero dal 2017 e una data per il cage-free (2030).</li>
+              <li>Prima misurazione dello Scope 3, con il peso dei mangimi in evidenza.</li>
+              <li>Status di Società Benefit, con relazione d'impatto annuale.</li>
+            </ul>
+          </div>
+          <div class="ombre">
+            <h3>Punti da migliorare</h3>
+            <ul>
+              <li>Nessuna revisione esterna (assurance) dei dati.</li>
+              <li>Le rinnovabili coprono solo l'1,3% dell'energia totale consumata.</li>
+              <li>Scope 3 limitato alla capogruppo; esclusi metano e protossido di azoto degli allevamenti.</li>
+              <li>CdA composto solo da uomini over 50.</li>
+              <li>Nessun sistema strutturato di gestione dei rischi, compreso il rischio climatico.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fonte">Quota rinnovabile calcolata: 8.603 GJ su 652.962 GJ di energia consumata.</p>
+      </div>
+    </section>
+
+
+    <!-- ================= 09 - OBIETTIVI ================= -->
+    <section class="sezione" id="obiettivi" aria-labelledby="titolo-obiettivi">
+      <div class="contenitore">
+        <span class="numero-tappa">09</span>
+        <h2 id="titolo-obiettivi">I prossimi passi dichiarati</h2>
+        <ul class="obiettivi">
+          <li><span class="scadenza">Entro il 2030</span>Conversione cage-free di tutti gli allevamenti acquisiti in Italia, Francia, Spagna e Romania.</li>
+          <li><span class="scadenza">Esercizio 2027</span>Rendicontazione secondo la CSRD e gli standard ESRS.</li>
+          <li><span class="scadenza">Prossimi report</span>Estensione dello Scope 3 a tutte le categorie e inclusione delle emissioni biogeniche degli allevamenti.</li>
+          <li><span class="scadenza">Medio periodo</span>Più energia rinnovabile, soprattutto con nuovo fotovoltaico sui tetti.</li>
+          <li><span class="scadenza">2025</span>Nuovo reattore biologico nello stabilimento spagnolo e più analisi accreditate in laboratorio.</li>
+          <li><span class="scadenza">In corso</span>Funzione salute e sicurezza interna e progetto di accessibilità del sito web.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ================= 10 - DOWNLOAD ================= -->
+    <!-- Requisito della traccia: possibilità di scaricare i report.
+         - L'attributo download chiede al browser di salvare il file
+           invece di aprirlo, e ne suggerisce il nome.
+         - I PDF sono nella cartella /report del progetto, così il
+           download funziona anche se l'azienda sposta i file sul suo
+           sito; c'è comunque il link alla fonte ufficiale.
+         - type="application/pdf" e il peso indicato nel testo avvisano
+           l'utente di cosa sta per scaricare. -->
+    <section class="sezione sezione-scura" id="documenti" aria-labelledby="titolo-documenti">
+      <div class="contenitore">
+        <span class="numero-tappa">10</span>
+        <h2 id="titolo-documenti">Scarica i documenti</h2>
+        <p class="introduzione">
+          I documenti originali da cui sono tratti i dati di questa pagina. Consiglio di
+          leggerli per intero: qui c'è una sintesi, lì ci sono tutte le tabelle degli indicatori.
+        </p>
+
+        <div class="documenti">
+          <article class="documento">
+            <h3>Bilancio di Sostenibilità 2024</h3>
+            <p>Gruppo Eurovo, 4ª edizione. GRI Standards e GRI 13, con indice dei contenuti GRI e tabelle degli indicatori. Formato PDF.</p>
+            <a class="pulsante" href="report/Eurovo_Bilancio_Sostenibilita_2024.pdf" download type="application/pdf">Scarica il PDF</a>
+            <a class="link-secondario" href="https://www.eurovo.com/sostenibilita/IT/Bds_25_IT.pdf" target="_blank" rel="noopener">Apri dal sito ufficiale (nuova scheda)</a>
+          </article>
+
+          <article class="documento">
+            <h3>Relazione d'Impatto 2024</h3>
+            <p>Documento obbligatorio per le Società Benefit: rendiconta le finalità di beneficio comune della sola Eurovo S.r.l. Formato PDF.</p>
+            <a class="pulsante" href="report/Eurovo_Relazione_Impatto_2024.pdf" download type="application/pdf">Scarica il PDF</a>
+            <a class="link-secondario" href="https://www.eurovo.com/sites/default/files/eurovo_relazione_impatto_2024.pdf" target="_blank" rel="noopener">Apri dal sito ufficiale (nuova scheda)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= PIÈ DI PAGINA ================= -->
+  <footer class="piede">
+    <div class="contenitore">
+      <div>
+        <p><strong>Dentro il guscio</strong> – Project Work PW 17, Tema 3: Tecnologia web per la sostenibilità d'impresa.</p>
+        <p>Corso di laurea L-31 Informatica per le Aziende Digitali – Università Telematica Pegaso.</p>
+        <p>Realizzato da Carmine Rea – Matricola 0312300987 – A.A. 2025/2026.</p>
+      </div>
+      <div>
+        <p>Fonte dei dati: Gruppo Eurovo, Bilancio di Sostenibilità 2024.</p>
+        <p>Pagina a scopo didattico, non affiliata a Eurovo. I marchi citati appartengono ai rispettivi proprietari.</p>
+        <p><a href="#inizio">Torna all'inizio ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
